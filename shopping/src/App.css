@@ -1,0 +1,50 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+ .title {
+    font-size: 28px;
+    color: lightslategrey;
+    margin-bottom: auto;
+    font-weight: 800;
+ }
+
+.button {
+    margin-top: 6px;
+    background-color: darkblue;
+    color: whitesmoke;
+    padding: 15px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 400;
+}
+
+.ForgotPassword {
+    margin-top: 22px;
+    font-size: 15px;
+    display: inline-block;
+    color: lightgray;
+    text-decoration: underline;
+}
+
+.button {
+       margin-top: 6px;
+    background-color: darkblue;
+    color: whitesmoke;
+    padding: 15px;
+    border-radius: 50px;
+    font-size: 15px;
+    font-weight: 400; 
+}
+
+.discription {
+    display: flex;
+    border: 1px;
+    border-radius: 50px;
+    padding: 20px;
+    align-items: center;
+    
+}
