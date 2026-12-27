@@ -13,8 +13,8 @@ function Product() {
   const showItem = itemName.toBuy()
 
   return (
-    <CustomTitle className="product page">
-      <CardContent className="search bar">
+    <CustomTitle className="product page" size={"20px"} textColor={"blue"} background={'orange'}  p={'10px'} radius={"10px"}>
+      <CardContent className="border-2 border-gray-500">
         <Input
           type="Notebook"
           placeholder="Notebook"
@@ -27,9 +27,9 @@ function Product() {
       </CardContent>
 
       {showItem}
-      <Card className="product buying">
+      <Card className="product buying" size={"15px"} textColor={"orange"} background={'gray'}  p={'10px'} radius={"10px"}>
         <CustomTitle>Notebook</CustomTitle>
-        <CardContent className="product price">$20.00</CardContent>
+        <CardContent className="product price" size={"15px"} textColor={"green"}  p={'10px'} radius={"10px"}>$20.00</CardContent>
         <CustomTitle>A simple Notebook</CustomTitle>
         <Button
           type="button"
