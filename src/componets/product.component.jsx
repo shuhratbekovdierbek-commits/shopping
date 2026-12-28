@@ -1,45 +1,76 @@
 import Card from "@mui/material/Card";
+import { CustomTitle } from "../../auth/components/CustomButtomComponent";
+import { useEffect, useState } from "react";
 import CardContent from "@mui/material/CardContent";
-import Button from '@mui/material/Button';
-import Input from '@mui/material/Input';
-import { CustomTitle } from "../components/CustomButtomComponent";
-import { useState } from "react";
 
-function Product() {
-  const [text, setText] = useState();
-  const [search, setSearch] = useState("");
+const more_products = [
+  {
+    item: 1,
+    title: "Notebook",
+    price: 20.00,
+    category: "accessorie.",
+    description: "Its a Notebook where you can write anything inside.",
+  },
+  {
+    item: 2,
+    title: "Backpack",
+    price: 60.00,
+    category: "accessorie.",
+    description: "Its a backback where you can put stuff inside, and its water proof.",
+  },
+];
 
-  const itemName = "Notebook";
-  const showItem = itemName.toBuy()
+function ProductsPage() {
+  const [products, setProducts] = useState(more_products);
+  const [error, setError] = useState("");
+  const [SelectProduct, setSelectProduct] = useState("");
 
+
+  useEffect(() => {
+    const fetchProducts = async () => {
+      await fetch("https://fakestoreapi.com")
+        .then((response) => response.json())
+        .then((data) => setProducts([more_products, data]))
+        .catch((err) => setError(err));
+    };
+    fetchProducts();
+  }, []);
+
+
+  console.log(products)
   return (
-    <CustomTitle className="product page" size={"20px"} textColor={"blue"} background={'orange'} p={'10px'} radius={"10px"}>
-      <CardContent className="Search bar">
-        <Input
-          type="Notebook"
-          placeholder="Notebook"
-          key={setText}
-          onChange={search[text.value]}
-        />
-        <Button type="button">
-          Search
-        </Button>
-      </CardContent>
+		<Card>
+			<CustomTitle text={"Welcome to Products page"} background={"lightblue"} size={"21px"} p={"20px"}></CustomTitle>
 
-      {showItem}
-      <Card className="product buying" size={"15px"} textColor={"orange"} background={'gray'} p={'10px'} radius={"10px"}>
-        <CustomTitle>Notebook</CustomTitle>
-        <CardContent className="product price" size={"15px"} textColor={"green"} p={'10px'} radius={"10px"}>$20.00</CardContent>
-        <CustomTitle>A simple Notebook</CustomTitle>
-        <Button
-          type="button"
-          className="buy"
-          onClick={() => alert("Added to cart!")}
-        > Buy Now
-        </Button>
-      </Card>
-    </CustomTitle>
-  );
+            <CardContent>
+                <CustomTitle>Products</CustomTitle>
+                    <CardContent>
+                        {products ?products.map(product=>(
+                            <Card>
+                                <CustomTitle text={product.title}></CustomTitle>
+                            </Card>
+                        )): ""}
+                    </CardContent>
+
+            </CardContent>
+		</Card>
+	);
 }
 
-export default Product;
+	if (SelectProduct) {
+		return (
+			<Card>
+				<CustomTitle text={SelectProduct.title} background={"lightgrey"} size={"20px"} p={"20px"}></CustomTitle>
+				<CardContent>
+					<p>Price:{SelectProduct.price}</p>
+					<p>Category:{SelectProduct.category}</p>
+					<p>description:{SelectProduct.description}</p>
+          <p>title:{SelectProduct.title}</p>
+					<button onClick={() => setSelectProduct()}>Go Back</button>
+				</CardContent>
+			</Card>
+		);
+	}
+
+
+export default ProductsPage;
