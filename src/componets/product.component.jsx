@@ -60,7 +60,7 @@ function ProductsPage() {
 	if (SelectProduct) {
 		return (
 			<Card>
-				<CustomTitle text={SelectProduct.title} background={"lightgrey"} size={"20px"} p={"20px"}></CustomTitle>
+				<CustomTitle text={SelectProduct.title} background={"lightgrey"} size={"20px"} border={"20px"}></CustomTitle>
 				<CardContent>
 					<p>Price:{SelectProduct.price}</p>
 					<p>Category:{SelectProduct.category}</p>
@@ -70,7 +70,7 @@ function ProductsPage() {
 				</CardContent>
 			</Card>
 		);
-	}
+	}   
 
 
 export default ProductsPage;
