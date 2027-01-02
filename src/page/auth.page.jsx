@@ -1,9 +1,9 @@
-import Login from "../componets/login.componet";
+import {LoginPage} from "../componets/login.componet";
 
 function AuthPage () {
     return (
         <div>
-            <Login></Login>
+            <LoginPage></LoginPage>
         </div>
     )
 }

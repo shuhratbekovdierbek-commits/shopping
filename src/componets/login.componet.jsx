@@ -2,7 +2,7 @@ import Card from "@mui/material/Card";
 import CardContent from "@mui/material/CardContent";
 import Button from '@mui/material/Button';
 import Input from '@mui/material/Input';
-import { CustomTitle } from "../components/CustomButtomComponent";
+import { CustomTitle } from "../componets/CustomButtonComponent";
 import { useState } from "react";
 
 export function LoginPage() {
